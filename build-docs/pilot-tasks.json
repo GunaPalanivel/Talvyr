@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "updated": "2026-12-29",
+  "status": "CANDIDATES_NOT_ADMITTED",
+  "warning": "Contains reference-answer provenance. Keep outside agent mounts and public task prompts. No task executions have been performed.",
+  "tasks": [
+    {
+      "id": "TAL-PY-001",
+      "title": "chunked_even size validation",
+      "repository": "https://github.com/more-itertools/more-itertools",
+      "base_commit": "4aeb4338ae1407d8da9723e86da99efeb446f719",
+      "reference_fix_commit": "fbd55137fe47b44f55190c3714c75f1b21bf834d",
+      "reference_url": "https://github.com/more-itertools/more-itertools/commit/fbd55137fe47b44f55190c3714c75f1b21bf834d",
+      "fix_date": "2026-10-26T07:11:50Z",
+      "license_reported": "MIT",
+      "source_review_date": "2026-12-29",
+      "source_review_status": "UPSTREAM_DIFF_READ",
+      "admission_status": "NOT_RUN",
+      "allowed_submission_paths": [
+        "more_itertools/more.py"
+      ],
+      "trusted_regression_source_paths": [
+        "tests/test_more.py"
+      ],
+      "qualification_note": "Check negative sizes, zero-size behavior and input consumption.",
+      "required_checks": [
+        "buggy_base_fails",
+        "source_only_reference_fix_passes",
+        "alternative_valid_fix_passes",
+        "existing_regressions_pass",
+        "bounded_runtime_and_consumption",
+        "protected_grader_controls_pass"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "TAL-PY-002",
+      "title": "replace padding on empty input",
+      "repository": "https://github.com/more-itertools/more-itertools",
+      "base_commit": "4aeb4338ae1407d8da9723e86da99efeb446f719",
+      "reference_fix_commit": "af341af7fd98bd77246930eed7260ee64f83201e",
+      "reference_url": "https://github.com/more-itertools/more-itertools/commit/af341af7fd98bd77246930eed7260ee64f83201e",
+      "fix_date": "2026-10-23T01:25:25Z",
+      "license_reported": "MIT",
+      "source_review_date": "2026-12-29",
+      "source_review_status": "UPSTREAM_DIFF_READ",
+      "admission_status": "NOT_RUN",
+      "allowed_submission_paths": [
+        "more_itertools/more.py"
+      ],
+      "trusted_regression_source_paths": [
+        "tests/test_more.py"
+      ],
+      "qualification_note": "Check empty input with window size greater than one; no padding output or predicate call.",
+      "required_checks": [
+        "buggy_base_fails",
+        "source_only_reference_fix_passes",
+        "alternative_valid_fix_passes",
+        "existing_regressions_pass",
+        "bounded_runtime_and_consumption",
+        "protected_grader_controls_pass"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "TAL-PY-003",
+      "title": "peekable negative slicing consumes input",
+      "repository": "https://github.com/more-itertools/more-itertools",
+      "base_commit": "b21ec4ee8e139ebe297e2221980a694bebb69523",
+      "reference_fix_commit": "e6ce1b0f65a57c459fc5004ad84158447b65b0ac",
+      "reference_url": "https://github.com/more-itertools/more-itertools/commit/e6ce1b0f65a57c459fc5004ad84158447b65b0ac",
+      "fix_date": "2026-10-11T10:19:55Z",
+      "license_reported": "MIT",
+      "source_review_date": "2026-12-29",
+      "source_review_status": "UPSTREAM_DIFF_READ",
+      "admission_status": "NOT_RUN",
+      "allowed_submission_paths": [
+        "more_itertools/more.py"
+      ],
+      "trusted_regression_source_paths": [
+        "tests/test_more.py"
+      ],
+      "qualification_note": "Check returned values, termination and bounded iterator consumption without prescribing private cache layout.",
+      "required_checks": [
+        "buggy_base_fails",
+        "source_only_reference_fix_passes",
+        "alternative_valid_fix_passes",
+        "existing_regressions_pass",
+        "bounded_runtime_and_consumption",
+        "protected_grader_controls_pass"
+      ],
+      "evidence": []
+    }
+  ]
+}

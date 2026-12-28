@@ -1,0 +1,7 @@
+# Local IDE configuration and agent workspace
+/.idea/
+
+# Local credentials
+.env
+.env.*
+!.env.example

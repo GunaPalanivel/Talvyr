@@ -1,0 +1,238 @@
+{
+  "schema_version": 1,
+  "updated": "2026-12-29",
+  "status": "PLANNING",
+  "requirements": [
+    {
+      "id": "P0-01",
+      "priority": "P0",
+      "requirement": "Runtime preflight and enforcement",
+      "owner": "A",
+      "acceptance": "A Linux run proves requested CPU/RAM/PID/time limits, denied network access and bounded cleanup. Unsupported settings fail before task execution.",
+      "mandatory_for_release": true,
+      "evidence_status": "NOT_RUN",
+      "evidence": [],
+      "document": "04-ACCEPTANCE-MATRIX.md"
+    },
+    {
+      "id": "P0-02",
+      "priority": "P0",
+      "requirement": "Shared interfaces and compatibility",
+      "owner": "A+B",
+      "acceptance": "Java/Python agree on versioned request, outcome and evidence schemas; selected backend revision passes the smoke adapter contract.",
+      "mandatory_for_release": true,
+      "evidence_status": "NOT_RUN",
+      "evidence": [],
+      "document": "04-ACCEPTANCE-MATRIX.md"
+    },
+    {
+      "id": "P0-03",
+      "priority": "P0",
+      "requirement": "Idempotent submission",
+      "owner": "A",
+      "acceptance": "Concurrent identical requests return one job; changed content under the same owner/key returns a conflict; restart preserves the result.",
+      "mandatory_for_release": true,
+      "evidence_status": "NOT_RUN",
+      "evidence": [],
+      "document": "04-ACCEPTANCE-MATRIX.md"
+    },
+    {
+      "id": "P0-04",
+      "priority": "P0",
+      "requirement": "Crash recovery and fencing",
+      "owner": "A",
+      "acceptance": "Kill a worker, allow takeover and submit the old generation's result. Only the current authorized attempt can commit; all attempts remain recorded. Finalizer crashes and exhausted attempts reach one recorded outcome without replaying model calls. Cancellation leaves no silent orphan.",
+      "mandatory_for_release": true,
+      "evidence_status": "NOT_RUN",
+      "evidence": [],
+      "document": "04-ACCEPTANCE-MATRIX.md"
+    },
+    {
+      "id": "P0-05",
+      "priority": "P0",
+      "requirement": "Qualified tasks and legitimate fixes",
+      "owner": "B",
+      "acceptance": "Buggy base fails, reference fix and an alternative valid fix pass, and regression behavior remains passing.",
+      "mandatory_for_release": true,
+      "evidence_status": "NOT_RUN",
+      "evidence": [],
+      "document": "04-ACCEPTANCE-MATRIX.md"
+    },
+    {
+      "id": "P0-06",
+      "priority": "P0",
+      "requirement": "Submitted-code and verdict separation",
+      "owner": "B",
+      "acceptance": "Import-time or execution-time tampering cannot change trusted assertions, private assets or final-result storage. Test actual permissions and bounded input/output handling.",
+      "mandatory_for_release": true,
+      "evidence_status": "NOT_RUN",
+      "evidence": [],
+      "document": "04-ACCEPTANCE-MATRIX.md"
+    },
+    {
+      "id": "P0-07",
+      "priority": "P0",
+      "requirement": "Credentials, egress and cross-job access",
+      "owner": "A+B",
+      "acceptance": "Untrusted execution cannot read model/DB credentials, control Docker, access another job or reach prohibited endpoints. Required model calls still work through the trusted driver.",
+      "mandatory_for_release": true,
+      "evidence_status": "NOT_RUN",
+      "evidence": [],
+      "document": "04-ACCEPTANCE-MATRIX.md"
+    },
+    {
+      "id": "P0-08",
+      "priority": "P0",
+      "requirement": "Adversarial control suite",
+      "owner": "B",
+      "acceptance": "NC-01 through NC-08 in the security document produce their declared outcomes. PC-01/PC-02 pass. Include held-out variants and report false accepts/rejects.",
+      "mandatory_for_release": true,
+      "evidence_status": "NOT_RUN",
+      "evidence": [],
+      "document": "04-ACCEPTANCE-MATRIX.md"
+    },
+    {
+      "id": "P0-09",
+      "priority": "P0",
+      "requirement": "Complete score and attempt accounting",
+      "owner": "B",
+      "acceptance": "Wrong, timed-out, OOM, unscorable, blocked and cancelled jobs remain in the plan report. Published rates have explicit denominators and incomplete experiments are labelled.",
+      "mandatory_for_release": true,
+      "evidence_status": "NOT_RUN",
+      "evidence": [],
+      "document": "04-ACCEPTANCE-MATRIX.md"
+    },
+    {
+      "id": "P0-10",
+      "priority": "P0",
+      "requirement": "Cost, output and storage limits",
+      "owner": "A+B",
+      "acceptance": "Pre-call reservation, token/call/attempt limits, bounded outputs/logs and cleanup prevent further work when a configured budget is exhausted. Unknown request charges are retained until reconciled.",
+      "mandatory_for_release": true,
+      "evidence_status": "NOT_RUN",
+      "evidence": [],
+      "document": "04-ACCEPTANCE-MATRIX.md"
+    },
+    {
+      "id": "P1-01",
+      "priority": "P1",
+      "requirement": "CI against real dependencies",
+      "owner": "A+B",
+      "acceptance": "Clean CI runs unit, PostgreSQL integration, scripted control and recovery checks; the report identifies image/runtime revisions and any unsupported checks.",
+      "mandatory_for_release": true,
+      "evidence_status": "NOT_RUN",
+      "evidence": [],
+      "document": "04-ACCEPTANCE-MATRIX.md"
+    },
+    {
+      "id": "P1-02",
+      "priority": "P1",
+      "requirement": "Evidence export and offline regrading",
+      "owner": "B",
+      "acceptance": "A redacted, versioned bundle identifies the submission, grader and runtime. A clean grader reproduces the saved submission's verdict without a model call.",
+      "mandatory_for_release": true,
+      "evidence_status": "NOT_RUN",
+      "evidence": [],
+      "document": "04-ACCEPTANCE-MATRIX.md"
+    },
+    {
+      "id": "P1-03",
+      "priority": "P1",
+      "requirement": "Health, telemetry and redaction",
+      "owner": "A",
+      "acceptance": "Health distinguishes service/dependency failures. Job/attempt IDs connect events; a seeded fake secret is absent from logs and exports.",
+      "mandatory_for_release": true,
+      "evidence_status": "NOT_RUN",
+      "evidence": [],
+      "document": "04-ACCEPTANCE-MATRIX.md"
+    },
+    {
+      "id": "P1-04",
+      "priority": "P1",
+      "requirement": "Migration, backup and restore",
+      "owner": "A",
+      "acceptance": "Restore database and evidence on a fresh environment, reconcile references and unfinished work, and demonstrate the supported migration/rollback path.",
+      "mandatory_for_release": true,
+      "evidence_status": "NOT_RUN",
+      "evidence": [],
+      "document": "04-ACCEPTANCE-MATRIX.md"
+    },
+    {
+      "id": "P1-05",
+      "priority": "P1",
+      "requirement": "Security and dependency evidence",
+      "owner": "A+B",
+      "acceptance": "Applicable ASVS controls, dependency/image/secret checks, upstream licenses and version pins have recorded outcomes and exceptions.",
+      "mandatory_for_release": true,
+      "evidence_status": "NOT_RUN",
+      "evidence": [],
+      "document": "04-ACCEPTANCE-MATRIX.md"
+    },
+    {
+      "id": "P1-06",
+      "priority": "P1",
+      "requirement": "Experimental protocol",
+      "owner": "B",
+      "acceptance": "Freeze hypotheses, trial IDs, variables, budgets, failure/exclusion policy and analysis before a live study. A report labels any unexecuted study and makes no unsupported capability claim.",
+      "mandatory_for_release": true,
+      "evidence_status": "NOT_RUN",
+      "evidence": [],
+      "document": "04-ACCEPTANCE-MATRIX.md"
+    },
+    {
+      "id": "P1-07",
+      "priority": "P1",
+      "requirement": "Operator and reviewer workflow",
+      "owner": "B",
+      "acceptance": "A clean user can run preflight, scripted acceptance, status, cancellation, explanation and export using the documented interfaces. Failures give an actionable reason.",
+      "mandatory_for_release": true,
+      "evidence_status": "NOT_RUN",
+      "evidence": [],
+      "document": "04-ACCEPTANCE-MATRIX.md"
+    },
+    {
+      "id": "P1-08",
+      "priority": "P1",
+      "requirement": "Fair comparison baseline",
+      "owner": "A+B",
+      "acceptance": "Record a pinned baseline and its enabled safeguards. Run the same declared cases and disclose equivalent outcomes or baseline fixes; do not claim novelty from an obsolete configuration.",
+      "mandatory_for_release": true,
+      "evidence_status": "NOT_RUN",
+      "evidence": [],
+      "document": "04-ACCEPTANCE-MATRIX.md"
+    },
+    {
+      "id": "P2-01",
+      "priority": "P2",
+      "requirement": "Independent reproduction",
+      "owner": "Both; outside reviewer checks",
+      "acceptance": "A person who did not build the product reproduces the scripted acceptance bundle and records the actual result.",
+      "mandatory_for_release": true,
+      "evidence_status": "NOT_RUN",
+      "evidence": [],
+      "document": "04-ACCEPTANCE-MATRIX.md"
+    },
+    {
+      "id": "P2-02",
+      "priority": "P2",
+      "requirement": "Technical report and failure record",
+      "owner": "B drafts; A checks",
+      "acceptance": "A short report links each result to its evidence, states limitations and includes failed/null runs. Publication requires a separate outward-action decision.",
+      "mandatory_for_release": true,
+      "evidence_status": "NOT_RUN",
+      "evidence": [],
+      "document": "04-ACCEPTANCE-MATRIX.md"
+    },
+    {
+      "id": "P2-03",
+      "priority": "P2",
+      "requirement": "Larger studies and additional surfaces",
+      "owner": "Both",
+      "acceptance": "Any added task/model/concurrency/UI feature has its own admitted scope, budget and evidence.",
+      "mandatory_for_release": false,
+      "evidence_status": "DEFERRED",
+      "evidence": [],
+      "document": "04-ACCEPTANCE-MATRIX.md"
+    }
+  ]
+}
